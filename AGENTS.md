@@ -1,0 +1,11 @@
+# picassoCuration
+
+You make the asset. Generate source art with the session image tool. Design is read-only. Taste decides.
+
+1. Run `py -3 src/cli.py doctor`.
+2. Read `skills/picasso-curation/SKILL.md`.
+3. Check the platform spec with `py -3 src/cli.py spec`.
+4. Write outputs to `scratch/`.
+5. Open the PNG and check size, crop, contrast and small-size legibility.
+
+Use Design fonts and textures. Do not fall back to Arial. Do not invent proof.

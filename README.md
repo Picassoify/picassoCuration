@@ -1,0 +1,37 @@
+# picassoCuration
+
+Curation makes store and brand media: favicons, Open Graph cards, IP marks, transparent cutouts and promo sizes.
+
+Design holds the fonts, textures and platform specs. Taste decides the look. Curation writes files to `scratch/`. Local Design files stay the source of truth. Public CDN: https://picasso-design.nic-58f.workers.dev. Users do not deploy.
+
+## Setup
+
+```powershell
+py -3 -m pip install -r scripts/requirements.txt
+py -3 -m playwright install chromium
+py -3 src/cli.py doctor
+```
+
+## Commands
+
+```powershell
+py -3 src/cli.py og --brand Fieldnotes --title "Plan a hike with friends"
+py -3 src/cli.py favicon source.png
+py -3 src/cli.py transparent source.png
+py -3 src/cli.py promo --preset thumb-16-9 --brand Fieldnotes --title "Night routes"
+py -3 src/cli.py spec og
+```
+
+Read [skills/picasso-curation/SKILL.md](skills/picasso-curation/SKILL.md) before generating.
+
+## Layout
+
+| Path | Role |
+|---|---|
+| `src/cli.py` | Production CLI |
+| `scripts/` | Image tools |
+| `skills/picasso-curation/` | Favicon, OG and IP workflows |
+| `examples/og/` | Sample cards and static UI captures |
+| `scratch/` | Generated output |
+
+Do not copy Design fonts or textures into this folder. Resolve them from picassoDesign.
