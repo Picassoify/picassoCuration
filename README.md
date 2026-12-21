@@ -7,8 +7,9 @@
 Curation makes store and brand media: favicons, Open Graph cards, IP marks, transparent cutouts and promo sizes.
 
 ```bash
-npx picassoify setup
-npx picassoify clone curation
+git clone https://github.com/Picassoify/projectPicasso.git
+node projectPicasso/bin/picasso.mjs setup
+git clone https://github.com/Picassoify/picassoCuration.git
 ```
 
 Start at [projectPicasso](https://github.com/Picassoify/projectPicasso). Read [skills/picasso-curation/SKILL.md](skills/picasso-curation/SKILL.md), then run the commands below from this folder.
