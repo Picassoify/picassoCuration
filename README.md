@@ -1,6 +1,17 @@
+<p align="center">
+  <img src="assets/ip-wordmark.svg" alt="Picasso" width="320">
+</p>
+
 # picassoCuration
 
 Curation makes store and brand media: favicons, Open Graph cards, IP marks, transparent cutouts and promo sizes.
+
+```bash
+npx picassoify setup
+npx picassoify clone curation
+```
+
+Start at [projectPicasso](https://github.com/Picassoify/projectPicasso). Read [skills/picasso-curation/SKILL.md](skills/picasso-curation/SKILL.md), then run the commands below from this folder.
 
 Design holds the fonts, textures and platform specs. Taste decides the look. Curation writes files to `scratch/`. Local Design files stay the source of truth. Public CDN: https://picasso-design.nic-58f.workers.dev. Users do not deploy.
 

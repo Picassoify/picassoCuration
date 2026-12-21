@@ -5,6 +5,8 @@ description: Create production favicons, Open Graph cards, IP marks, transparent
 
 # picassoCuration
 
+First install is [projectPicasso](https://github.com/Picassoify/projectPicasso): `npx picassoify setup`. This file is the layer guide once `picassoCuration` is on disk.
+
 Curation makes the asset. You generate source art with the session image tool. Design supplies fonts, textures and specs. Taste decides the look. Write outputs to `scratch/`. Do not write into picassoDesign.
 
 ## Setup

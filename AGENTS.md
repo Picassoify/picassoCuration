@@ -1,5 +1,7 @@
 # picassoCuration
 
+First install is [projectPicasso](https://github.com/Picassoify/projectPicasso): `npx picassoify setup`.
+
 You make the asset. Generate source art with the session image tool. Design is read-only. Taste decides.
 
 1. Run `py -3 src/cli.py doctor`.
