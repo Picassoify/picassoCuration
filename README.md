@@ -48,3 +48,7 @@ Read [skills/picasso-curation/SKILL.md](skills/picasso-curation/SKILL.md) before
 | `scratch/` | Generated output |
 
 Do not copy Design fonts or textures into this folder. Resolve them from picassoDesign.
+
+<p align="right">
+  <img src="https://github.com/Picassoify/.github/blob/main/ip.png?raw=true" alt="Picassoify Mark" width="36" />
+</p>
