@@ -56,6 +56,7 @@ Use these paths when the files are served from the site root. Adapt them to the 
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 ```
 
+- [ ] `py -3 src/cli.py verify scratch/favicon --kind favicon` passes.
 - [ ] Mark is complete, centered and legible at both small sizes.
 - [ ] All five exports open and the ICO contains all three sizes.
 - [ ] Head links match the actual public paths.

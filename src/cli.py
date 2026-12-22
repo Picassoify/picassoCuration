@@ -52,7 +52,9 @@ def doctor() -> dict:
         "make_transparent.py",
         "image_tools.py",
         "og_type.py",
+        "og_ui.py",
         "paths.py",
+        "verify.py",
     ):
         if not (SCRIPTS / name).is_file():
             issues.append(f"missing scripts/{name}")
@@ -73,9 +75,15 @@ def doctor() -> dict:
             "Playwright Chromium is not ready. Run: py -3 -m pip install playwright && py -3 -m playwright install chromium"
         )
         playwright = {"ok": False, "detail": str(exc).splitlines()[0]}
-    skill = ROOT / "skills" / "picasso-curation" / "SKILL.md"
-    if not skill.is_file():
-        issues.append("missing skills/picasso-curation/SKILL.md")
+    for rel in (
+        "skills/picasso-curation/SKILL.md",
+        "skills/picasso-curation/favicon.md",
+        "skills/picasso-curation/og.md",
+        "skills/picasso-curation/ip.md",
+        "examples/og/ui/traffic.html",
+    ):
+        if not (ROOT / rel).is_file():
+            issues.append(f"missing {rel}")
     return {
         "ok": not issues,
         "root": str(ROOT),
@@ -96,7 +104,8 @@ def help_payload() -> dict:
             "promo": "export thumbnails, store art and social sizes",
             "favicon": "center a mark and export favicon files",
             "transparent": "remove a flat background and keep framing",
-            "spec": "read Design platform specs",
+            "spec": "read Design platform specs: spec og|favicon|play|youtube",
+            "verify": "check a finished export: verify scratch/og/card.png --kind og",
         }
     }
 
@@ -118,12 +127,15 @@ def main(argv: list[str]) -> int:
         return run_script("make_favicon.py", rest)
     if cmd == "transparent":
         return run_script("make_transparent.py", rest)
+    if cmd == "verify":
+        return run_script("verify.py", rest)
     if cmd == "spec":
         design = resolve_design()
-        return subprocess.run(
+        result = subprocess.run(
             ["node", str(design / "scripts" / "design.mjs"), "spec", *rest],
             cwd=str(design),
-        ).returncode
+        )
+        return result.returncode
     fail(f"unknown command: {cmd}")
     return 1
 

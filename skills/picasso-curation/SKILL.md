@@ -27,9 +27,10 @@ py -3 src/cli.py favicon source.png
 py -3 src/cli.py transparent source.png --bg 00FF00
 py -3 src/cli.py promo --preset thumb-16-9 --brand Fieldnotes --title "Night routes"
 py -3 src/cli.py spec og
+py -3 src/cli.py verify scratch/og/og-image.png --kind og
 ```
 
-Default outputs land in `scratch/og`, `scratch/favicon`, `scratch/transparent` and `scratch/promo`.
+Default outputs land in `scratch/og`, `scratch/favicon`, `scratch/transparent` and `scratch/promo`. After export, run `verify` on the file or favicon folder, then open the PNG.
 
 ## Workflows
 
@@ -41,7 +42,9 @@ Default outputs land in `scratch/og`, `scratch/favicon`, `scratch/transparent` a
 
 - Load Design fonts. Do not fall back to Arial.
 - Use real page copy. Do not invent claims, reviews or stats.
-- Keep the mark readable at 16 px and 32 px.
+- Keep the mark readable at 16 px and 32 px, and at the size the page actually displays.
 - OG cards are 1200 x 630. Keep essential content 60 px from the edges.
-- Inspect the actual PNG before handing it off.
+- Inspect the actual PNG before handing it off. Run `verify` on the export.
 - Taste hard rules still apply: no glows, no em dashes, no fake proof.
+- When a mark sits in a nav or footer, keep the square, the wordmark, and neighboring icon squares on one size system.
+- If the page palette cycles, leftover brand greens in placed art follow that cycle.

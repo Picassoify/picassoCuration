@@ -122,6 +122,7 @@ Passing `--url`, `--image-url` and `--alt` together writes a sibling HTML fragme
 
 Use the canonical page URL and the absolute public PNG URL. For a local draft, omit all three flags and provide the proposed alt text separately. The example domain is illustrative.
 
+- [ ] `py -3 src/cli.py verify scratch/og/card.png --kind og` passes.
 - [ ] PNG is opaque, exactly 1200 x 630 and legible at thumbnail size.
 - [ ] Title, brand, artwork and any subtitle match the target page.
 - [ ] Alt text communicates meaningful copy and visuals.

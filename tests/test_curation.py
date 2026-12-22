@@ -93,9 +93,10 @@ class CurationTests(unittest.TestCase):
                 self.assertGreater(exported.getpixel((60, 40))[3], 200)
 
     def test_design_spec_og(self):
-        result = run_cli("spec", "open-graph")
+        result = run_cli("spec", "og")
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         payload = json.loads(result.stdout)
+        self.assertEqual([item["file"] for item in payload], ["open-graph.json"])
         self.assertTrue(any("1200x630" in json.dumps(item) for item in payload))
 
     def test_invalid_design_env_fails(self):
@@ -126,6 +127,57 @@ class CurationTests(unittest.TestCase):
         with Image.open(out) as image:
             self.assertEqual(image.size, (1200, 630))
             self.assertEqual(image.mode, "RGB")
+
+    def test_verify_accepts_exports_and_rejects_wrong_size(self):
+        card = ROOT / "scratch" / "og" / "test-card.png"
+        if not card.is_file():
+            built = run_cli(
+                "og",
+                "--brand",
+                "Fieldnotes",
+                "--title",
+                "Plan a hike with friends",
+                "-o",
+                str(card),
+            )
+            self.assertEqual(built.returncode, 0, built.stderr + built.stdout)
+        ok = run_cli("verify", str(card), "--kind", "og")
+        self.assertEqual(ok.returncode, 0, ok.stderr + ok.stdout)
+        self.assertTrue(json.loads(ok.stdout)["ok"])
+        fav_dir = ROOT / "scratch" / "favicon-test"
+        if not (fav_dir / "favicon.ico").is_file():
+            with tempfile.TemporaryDirectory() as tmp:
+                source = Path(tmp) / "mark.png"
+                image = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+                draw = ImageDraw.Draw(image)
+                draw.ellipse((48, 48, 208, 208), fill=(20, 90, 70, 255))
+                image.save(source)
+                built = run_cli("favicon", str(source), "-d", str(fav_dir))
+                self.assertEqual(built.returncode, 0, built.stderr + built.stdout)
+        favicon = run_cli("verify", str(fav_dir), "--kind", "favicon")
+        self.assertEqual(favicon.returncode, 0, favicon.stderr + favicon.stdout)
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "bad.png"
+            Image.new("RGB", (100, 100), (0, 0, 0)).save(bad)
+            rejected = run_cli("verify", str(bad), "--kind", "og")
+            self.assertNotEqual(rejected.returncode, 0)
+
+    def test_promo_thumb_is_1280_by_720(self):
+        out_dir = ROOT / "scratch" / "promo"
+        result = run_cli(
+            "promo",
+            "--preset",
+            "thumb-16-9",
+            "--brand",
+            "Fieldnotes",
+            "--title",
+            "Night routes",
+            "-d",
+            str(out_dir),
+        )
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        checked = run_cli("verify", str(out_dir / "thumb-16-9.png"), "--kind", "promo")
+        self.assertEqual(checked.returncode, 0, checked.stderr + checked.stdout)
 
     def test_design_library_is_sibling(self):
         self.assertEqual(resolve_design().name, "picassoDesign")

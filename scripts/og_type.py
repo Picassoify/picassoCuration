@@ -82,7 +82,10 @@ def get_font(family, path, size, bold=True):
     filename, weight = FACES[family]
     if not bold:
         filename = filename.replace("-SemiBold.", "-Regular.").replace("-Bold.", "-Regular.")
-    font = ImageFont.truetype(str(FONTS / filename), size)
+    font_path = FONTS / filename
+    if not font_path.is_file():
+        raise ValueError(f"Pinned font missing: {font_path}. Set PICASSO_DESIGN. Do not fall back to Arial.")
+    font = ImageFont.truetype(str(font_path), size)
     if weight:
         axes = font.get_variation_axes()
         values = {b"Weight": weight if bold else 400, b"Optical Size": min(size, 72)}

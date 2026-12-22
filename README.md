@@ -32,6 +32,7 @@ py -3 src/cli.py favicon source.png
 py -3 src/cli.py transparent source.png
 py -3 src/cli.py promo --preset thumb-16-9 --brand Fieldnotes --title "Night routes"
 py -3 src/cli.py spec og
+py -3 src/cli.py verify scratch/og/og-image.png --kind og
 ```
 
 Read [skills/picasso-curation/SKILL.md](skills/picasso-curation/SKILL.md) before generating.
@@ -40,7 +41,7 @@ Read [skills/picasso-curation/SKILL.md](skills/picasso-curation/SKILL.md) before
 
 | Path | Role |
 |---|---|
-| `src/cli.py` | Production CLI |
+| `src/cli.py` | Production CLI, including `verify` |
 | `scripts/` | Image tools |
 | `skills/picasso-curation/` | Favicon, OG and IP workflows |
 | `examples/og/` | Sample cards and static UI captures |
