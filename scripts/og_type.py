@@ -30,7 +30,7 @@ def font_face(path: Path | None, bold: bool):
         if not path.is_file():
             raise ValueError(f"Font file not found: {path}")
         return ImageFont.truetype(str(path), 24)
-    family = "manrope"
+    family = "manrope"  # --family system uses the pinned Design face, never Arial.
     filename, weight = FACES[family]
     if not bold:
         filename = filename.replace("-SemiBold.", "-Regular.").replace("-Bold.", "-Regular.")
@@ -78,6 +78,7 @@ def balance(text: str, font: ImageFont.FreeTypeFont, width: int, lines: list[str
 
 def get_font(family, path, size, bold=True):
     if path or family == "system":
+        # system is an alias for Manrope. OS UI fonts are not loaded.
         return font_face(path, bold).font_variant(size=size)
     filename, weight = FACES[family]
     if not bold:

@@ -40,7 +40,7 @@ Choose a family that fits the product. Match existing brand type first. For a ne
 | `barlow-condensed` | Short poster headlines |
 | `plex-mono` | Code examples and developer tools |
 
-Set `--family` for the headline and `--body-family` for the other text. The default headline and supporting copy use Manrope from picassoDesign. File overrides take precedence. The seven [Design families](../../../picassoDesign/fonts/) come from [Google Fonts](https://github.com/google/fonts), with an OFL.txt in each family folder.
+Set `--family` for the headline and `--body-family` for the other text. The default headline and supporting copy use Manrope from picassoDesign. `--family system` is the same Manrope face. File overrides take precedence. Do not fall back to Arial. The seven [Design families](../../../picassoDesign/fonts/) come from [Google Fonts](https://github.com/google/fonts), with an OFL.txt in each family folder.
 
 ```powershell
 py -3 src/cli.py og --brand Meridian --title "The quiet coast" --family newsreader-italic --align center --title-size 108 --emphasis coast --text-effect underline --accent EDCFA8 -o scratch/og/coast.png

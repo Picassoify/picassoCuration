@@ -53,6 +53,23 @@ class CurationTests(unittest.TestCase):
             self.assertEqual(image.size, (1200, 630))
             self.assertEqual(image.mode, "RGB")
 
+    def test_family_system_uses_design_manrope(self):
+        out = ROOT / "scratch" / "og" / "system-card.png"
+        result = run_cli(
+            "og",
+            "--brand",
+            "Fieldnotes",
+            "--title",
+            "Plan a hike with friends",
+            "--family",
+            "system",
+            "-o",
+            str(out),
+        )
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        with Image.open(out) as image:
+            self.assertEqual(image.size, (1200, 630))
+
     def test_favicon_exports_required_sizes(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "mark.png"
@@ -61,11 +78,15 @@ class CurationTests(unittest.TestCase):
             draw.ellipse((48, 48, 208, 208), fill=(20, 90, 70, 255))
             image.save(source)
             out_dir = ROOT / "scratch" / "favicon-test"
-            result = run_cli("favicon", str(source), "-d", str(out_dir), "--bg", "000000")
-            # Transparent source keeps alpha. Keying is unused.
-            if result.returncode != 0:
-                result = run_cli("favicon", str(source), "-d", str(out_dir))
+            result = run_cli("favicon", str(source), "-d", str(out_dir))
             self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+            keyed = Path(tmp) / "keyed.png"
+            plate = Image.new("RGB", (256, 256), (0, 255, 0))
+            ImageDraw.Draw(plate).ellipse((48, 48, 208, 208), fill=(20, 90, 70))
+            plate.save(keyed)
+            keyed_dir = ROOT / "scratch" / "favicon-keyed"
+            keyed_result = run_cli("favicon", str(keyed), "-d", str(keyed_dir), "--bg", "00FF00")
+            self.assertEqual(keyed_result.returncode, 0, keyed_result.stderr + keyed_result.stdout)
             for name, size in (
                 ("favicon-16x16.png", (16, 16)),
                 ("favicon-32x32.png", (32, 32)),

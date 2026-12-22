@@ -62,6 +62,8 @@ def doctor() -> dict:
         from PIL import Image  # noqa: F401
     except ImportError:
         issues.append("Pillow is not installed. Run: py -3 -m pip install -r scripts/requirements.txt")
+    if not __import__("shutil").which("node"):
+        issues.append("Node is missing. spec needs Node.")
     playwright = {"ok": False, "detail": "missing"}
     try:
         from playwright.sync_api import sync_playwright
@@ -137,7 +139,6 @@ def main(argv: list[str]) -> int:
         )
         return result.returncode
     fail(f"unknown command: {cmd}")
-    return 1
 
 
 if __name__ == "__main__":
