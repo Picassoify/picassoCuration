@@ -7,7 +7,7 @@ description: Create production favicons, Open Graph cards, IP marks, transparent
 
 First install is [projectPicasso](https://github.com/Picassoify/projectPicasso): `npx picassoify setup`. This file is the layer guide once `picassoCuration` is on disk.
 
-Curation makes the asset. You generate source art with the session image tool. Design supplies fonts, textures and specs. Taste decides the look. Write outputs to `scratch/`. Do not write into picassoDesign.
+You are the worker. Curation makes the asset. You generate source art with the session image tool. Design supplies fonts, textures and specs. Taste decides the look. The CLI composites and exports. It does not invent the brand or write the brief. Write outputs to `scratch/`. Do not write into picassoDesign.
 
 ## Setup
 
@@ -46,5 +46,6 @@ Default outputs land in `scratch/og`, `scratch/favicon`, `scratch/transparent` a
 - OG cards are 1200 x 630. Keep essential content 60 px from the edges.
 - Inspect the actual PNG before handing it off. Run `verify` on the export.
 - Taste hard rules still apply: no glows, no em dashes, no fake proof.
+- Write card and promo copy with Taste `unslop.md`. Say what the product does. Do not invent claims.
 - When a mark sits in a nav or footer, keep the square, the wordmark, and neighboring icon squares on one size system.
 - If the page palette cycles, leftover brand greens in placed art follow that cycle.
