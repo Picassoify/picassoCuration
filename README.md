@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="assets/ip-wordmark.svg" alt="Picasso" width="320">
-</p>
+<img width="1200" height="630" alt="share" src="https://github.com/user-attachments/assets/6e5a5582-ab86-49e7-9776-9272bf911662" />
 
 # picassoCuration
 
