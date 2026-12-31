@@ -10,7 +10,11 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from image_tools import load_rgba
 
-VIEWPORTS = {"exact": (1200, 630), "inset": (1080, 510), "split": (520, 480)}
+from specs import asset_sizes
+
+WIDTH, HEIGHT = asset_sizes("open-graph", "og:image")[0]
+VIEWPORTS = {"exact": (WIDTH, HEIGHT), "inset": (WIDTH - 120, HEIGHT - 120),
+             "split": ((WIDTH - 160) // 2, HEIGHT - 150)}
 ASSET_TYPES = {".css", ".jpg", ".jpeg", ".png", ".webp", ".svg", ".woff", ".woff2", ".ttf", ".otf"}
 
 
@@ -72,7 +76,7 @@ def place_ui(base: Image.Image, path: Path, mode: str) -> None:
         raise ValueError("Empty UI image")
     if mode == "exact":
         if ui.size != size or ui.getchannel("A").getextrema()[0] != 255:
-            raise ValueError("Exact mode needs an opaque 1200x630 screenshot. Use --ui-mode inset to fit other sizes.")
+            raise ValueError(f"Exact mode needs an opaque {WIDTH}x{HEIGHT} screenshot. Use --ui-mode inset to fit other sizes.")
         base.paste(ui)
         return
     ui.thumbnail(size, Image.Resampling.LANCZOS)

@@ -6,13 +6,13 @@ Curation makes store and brand media: favicons, Open Graph cards, IP marks, tran
 
 ```bash
 git clone https://github.com/Picassoify/projectPicasso.git
-node projectPicasso/bin/picasso.mjs setup
+node projectPicasso setup
 git clone https://github.com/Picassoify/picassoCuration.git
 ```
 
 Start at [projectPicasso](https://github.com/Picassoify/projectPicasso). Read [skills/picasso-curation/SKILL.md](skills/picasso-curation/SKILL.md), then run the commands below from this folder.
 
-Design holds the fonts, textures and platform specs. Taste decides the look. Curation writes files to `scratch/`. Local Design files stay the source of truth. Public CDN: https://picasso-design.nic-58f.workers.dev. Users do not deploy.
+Design holds fonts and textures. Taste supplies platform sizes and visual guidance. Use `node projectPicasso setup curation` or set `PICASSO_TASTE` to a Taste checkout. For a favicon, `py -3 src/cli.py doctor favicon` checks just Pillow and the size data. Curation writes files to `scratch/`. Local Design files stay the source of truth. Public CDN: https://picasso-design.nic-58f.workers.dev. Users do not deploy.
 
 ## Setup
 

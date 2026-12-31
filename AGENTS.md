@@ -1,12 +1,12 @@
 # picassoCuration
 
-First install is [projectPicasso](https://github.com/Picassoify/projectPicasso): `npx picassoify setup`.
+From the workspace, clone [projectPicasso](https://github.com/Picassoify/projectPicasso) once with `git clone https://github.com/Picassoify/projectPicasso.git`, then run `node projectPicasso setup`.
 
 You make the asset. Generate source art with the session image tool. Design is read-only. Taste decides.
 
-1. Run `py -3 src/cli.py doctor`.
-2. Read `skills/picasso-curation/SKILL.md`.
-3. Check the platform spec with `py -3 src/cli.py spec`.
+1. Run `py -3 src/cli.py doctor <job>` with favicon, og, promo, transparent or spec. The full doctor includes HTML capture.
+2. Read the installed picasso-curation skill or `../picassoTaste/skills/picasso-curation/SKILL.md`.
+3. For platform exports check the relevant Taste spec with `py -3 src/cli.py spec og` or substitute its platform.
 4. Write outputs to `scratch/`.
 5. Run `py -3 src/cli.py verify` on the export, then open the PNG and check size, crop, contrast and small-size legibility.
 

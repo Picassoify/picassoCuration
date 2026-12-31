@@ -9,15 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from create_promo import SIZES
-
-OG_SIZE = (1200, 630)
-FAVICON_PNGS = {
-    "favicon-16x16.png": (16, 16),
-    "favicon-32x32.png": (32, 32),
-    "apple-touch-icon.png": (180, 180),
-    "favicon-master.png": (512, 512),
-}
+from specs import asset_sizes, favicon_sizes, promo_sizes
 
 
 def fail(message: str) -> None:
@@ -47,8 +39,9 @@ def opaque(image: Image.Image) -> bool:
 def verify_og(path: Path) -> dict:
     image = open_image(path)
     issues = []
-    if image.size != OG_SIZE:
-        issues.append(f"OG card must be 1200x630, got {image.size[0]}x{image.size[1]}")
+    expected = asset_sizes("open-graph", "og:image")[0]
+    if image.size != expected:
+        issues.append(f"OG card must be {expected[0]}x{expected[1]}, got {image.size[0]}x{image.size[1]}")
     if not opaque(image):
         issues.append("OG card must be opaque")
     if path.suffix.lower() != ".png":
@@ -67,7 +60,11 @@ def verify_favicon(path: Path) -> dict:
     folder = path if path.is_dir() else path.parent
     issues = []
     files = {}
-    for name, size in FAVICON_PNGS.items():
+    sizes, touch, master = favicon_sizes()
+    pngs = {f"favicon-{w}x{h}.png": (w, h) for w, h in sizes[:2]}
+    pngs["apple-touch-icon.png"] = (touch, touch)
+    pngs["favicon-master.png"] = (master, master)
+    for name, size in pngs.items():
         file = folder / name
         if not file.is_file():
             issues.append(f"missing {name}")
@@ -87,9 +84,9 @@ def verify_favicon(path: Path) -> dict:
             issues.append("favicon.ico is unreadable")
             ico_sizes = []
         files["favicon.ico"] = {"sizes": [list(item) for item in ico_sizes]}
-        needed = {(16, 16), (32, 32), (48, 48)}
-        if ico_sizes and not needed.issubset(set(ico_sizes)):
-            issues.append("favicon.ico must contain 16, 32 and 48")
+        needed = set(sizes)
+        if not needed.issubset(set(ico_sizes)):
+            issues.append(f"favicon.ico must contain {sizes}")
     return {"kind": "favicon", "path": str(folder), "files": files, "issues": issues}
 
 
@@ -121,9 +118,10 @@ def verify_promo(path: Path, preset: str | None) -> dict:
     image = open_image(path)
     issues = []
     name = preset or path.stem
-    if name not in SIZES:
+    sizes = promo_sizes()
+    if name not in sizes:
         raise ValueError("promo verify needs --preset or a filename that matches a preset")
-    expected = SIZES[name]
+    expected = sizes[name]
     if image.size != expected:
         issues.append(f"{name} must be {expected[0]}x{expected[1]}, got {image.size[0]}x{image.size[1]}")
     if not opaque(image):
@@ -143,11 +141,11 @@ def infer_kind(path: Path) -> str:
         return "favicon"
     if path.suffix.lower() == ".png":
         with open_image(path) as image:
-            if image.size == OG_SIZE:
+            if image.size == asset_sizes("open-graph", "og:image")[0]:
                 return "og"
             if image.mode == "RGBA" and image.getchannel("A").getextrema()[0] < 255:
                 return "transparent"
-    if path.stem in SIZES:
+    if path.stem in promo_sizes():
         return "promo"
     return "image"
 
@@ -168,7 +166,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path, help="Export file or favicon folder")
     parser.add_argument("--kind", choices=("og", "favicon", "transparent", "promo", "image"))
-    parser.add_argument("--preset", choices=SIZES)
+    parser.add_argument("--preset")
     args = parser.parse_args()
     path = args.path
     kind = args.kind or infer_kind(path)

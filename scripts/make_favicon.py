@@ -11,8 +11,10 @@ from PIL import Image
 from image_tools import add_key_options, check_output, cutout, report_output
 from paths import scratch_dir
 
-SIZES_ICO = [(16, 16), (32, 32), (48, 48)]
-APPLE_TOUCH = 180
+from specs import favicon_sizes
+
+SIZES_ICO, APPLE_TOUCH, MASTER = favicon_sizes()
+SMALL = [w for w, _ in SIZES_ICO[:2]]
 
 
 def fit_centered(img: Image.Image, size: int, fill_ratio: float) -> Image.Image:
@@ -36,19 +38,18 @@ def process(
     tolerance: float = 30,
     feather: float = 8,
     bg: tuple[int, int, int] | None = None,
-    master_size: int = 512,
+    master_size: int = MASTER,
 ) -> dict[str, Path]:
     if not 0.5 <= fill_ratio <= 0.95:
         raise ValueError("--fill must be between 0.5 and 0.95")
     if not APPLE_TOUCH <= master_size <= 4096:
-        raise ValueError("--master-size must be between 180 and 4096")
+        raise ValueError(f"--master-size must be between {APPLE_TOUCH} and 4096")
 
     source = cutout(input_path, bg, tolerance, feather)
     master = fit_centered(source, master_size, fill_ratio)
     outputs = {
         "master": out_dir / "favicon-master.png",
-        "png32": out_dir / "favicon-32x32.png",
-        "png16": out_dir / "favicon-16x16.png",
+        **{f"png{size}": out_dir / f"favicon-{size}x{size}.png" for size in SMALL},
         "apple": out_dir / "apple-touch-icon.png",
         "ico": out_dir / "favicon.ico",
     }
@@ -56,7 +57,7 @@ def process(
         check_output(path, input_path)
     out_dir.mkdir(parents=True, exist_ok=True)
     master.save(outputs["master"], "PNG", optimize=True)
-    for key, size in (("png32", 32), ("png16", 16), ("apple", APPLE_TOUCH)):
+    for key, size in [(f"png{s}", s) for s in SMALL] + [("apple", APPLE_TOUCH)]:
         png = master.resize((size, size), Image.Resampling.LANCZOS)
         png.save(outputs[key], "PNG", optimize=True)
     master.save(outputs["ico"], "ICO", sizes=SIZES_ICO)
@@ -68,7 +69,7 @@ def main() -> None:
     add_key_options(parser)
     parser.add_argument("-d", "--out-dir", type=Path, default=None, help="Default: scratch/favicon")
     parser.add_argument("--fill", type=float, default=0.82, help="Fraction of master (default 0.82)")
-    parser.add_argument("--master-size", type=int, default=512, help="Square master in pixels")
+    parser.add_argument("--master-size", type=int, default=MASTER, help="Square master in pixels")
     args = parser.parse_args()
     if args.out_dir is None:
         args.out_dir = scratch_dir("favicon")

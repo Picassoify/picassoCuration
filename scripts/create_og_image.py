@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compose a 1200x630 Open Graph PNG with optional texture, artwork and HTML metadata."""
+"""Compose an Open Graph PNG with optional texture, artwork and HTML metadata."""
 
 from __future__ import annotations
 
@@ -15,17 +15,16 @@ from og_type import EFFECTS, FAMILIES, draw_copy
 from og_ui import VIEWPORTS, place_ui
 from paths import scratch_dir, textures_dir
 
-WIDTH, HEIGHT = 1200, 630
+WIDTH, HEIGHT = VIEWPORTS["exact"]
 MARGIN = 60
 ART_SIZE = 452
 GUTTER = 40
-TEXTURES = textures_dir()
 
 
 def texture_path(value: str) -> Path:
     path = Path(value)
     if path.name == value and not path.suffix:
-        path = TEXTURES / f"{value}.png"
+        path = textures_dir() / f"{value}.png"
     if path.suffix.lower() == ".webp":
         raise argparse.ArgumentTypeError(
             f"Texture {value!r} is WebP. OG textures need a transparent PNG."
@@ -122,7 +121,7 @@ def main() -> None:
     parser.add_argument("--ui-mode", choices=VIEWPORTS, help="Exact 1:1 (default), inset or split with text")
     textures = parser.add_argument_group("transparent background textures")
     textures.add_argument("--list-textures", action="version", help="List bundled texture names and exit",
-                          version="\n".join(sorted(p.stem for p in TEXTURES.glob("*.png") if p.is_file()))
+                          version="\n".join(sorted(p.stem for p in textures_dir().glob("*.png") if p.is_file()))
                           or "No bundled textures found. Supply a PNG path.")
     textures.add_argument("--texture", type=texture_path, help="Bundled name or transparent PNG path")
     textures.add_argument("--texture-opacity", type=float, help="Alpha multiplier from 0 to 1 (default 0.5)")

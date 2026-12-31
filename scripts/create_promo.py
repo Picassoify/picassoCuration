@@ -15,23 +15,9 @@ from og_type import FAMILIES, text_block
 from og_ui import capture_html
 from paths import scratch_dir
 
-# Adapted from html-marketing's size catalog. See LICENSE.html-marketing.txt.
-SIZES = {
-    "yt-thumb": (3840, 2160),
-    "thumb-16-9": (1280, 720),
-    "thumb-blog": (1200, 630),
-    "play-feature": (1024, 500),
-    "cws-promo-tile": (440, 280),
-    "cws-marquee": (1400, 560),
-    "cws-screenshot": (1280, 800),
-    "play-phone": (1080, 1920),
-    "ads-wide": (1200, 628),
-    "ads-square": (1200, 1200),
-    "ads-vertical": (900, 1600),
-    "square-1080": (1080, 1080),
-    "portrait": (1080, 1350),
-    "story-1080": (1080, 1920),
-}
+from specs import promo_sizes
+
+SIZES = promo_sizes()
 SCREENSHOTS = {"cws-screenshot", "play-phone"}
 
 

@@ -8,7 +8,6 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from paths import fonts_dir
 
-FONTS = fonts_dir()
 # Preset names map to a face and an optional variable weight.
 FACES = {
     "manrope": ("manrope/Manrope[wght].ttf", 780),
@@ -34,7 +33,7 @@ def font_face(path: Path | None, bold: bool):
     filename, weight = FACES[family]
     if not bold:
         filename = filename.replace("-SemiBold.", "-Regular.").replace("-Bold.", "-Regular.")
-    font_path = FONTS / filename
+    font_path = fonts_dir() / filename
     if not font_path.is_file():
         raise ValueError(f"Pinned font missing: {font_path}. Set PICASSO_DESIGN. Do not fall back to Arial.")
     font = ImageFont.truetype(str(font_path), 24)
@@ -83,7 +82,7 @@ def get_font(family, path, size, bold=True):
     filename, weight = FACES[family]
     if not bold:
         filename = filename.replace("-SemiBold.", "-Regular.").replace("-Bold.", "-Regular.")
-    font_path = FONTS / filename
+    font_path = fonts_dir() / filename
     if not font_path.is_file():
         raise ValueError(f"Pinned font missing: {font_path}. Set PICASSO_DESIGN. Do not fall back to Arial.")
     font = ImageFont.truetype(str(font_path), size)
